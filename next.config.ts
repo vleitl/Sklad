@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
+// Cache Components jsou vypnuté záměrně: aplikace je celá dynamická (každá stránka
+// závisí na přihlášeném uživateli), takže by jen přidávaly složitost.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  poweredByHeader: false,
 };
 
 export default nextConfig;

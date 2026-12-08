@@ -1,0 +1,7 @@
+---
+description: Pravidla projektu Sklad dílů
+alwaysApply: true
+---
+Řiď se pravidly v souboru AGENTS.md v kořeni projektu (oddíl „Pravidla projektu Sklad dílů“).
+Nejdůležitější: přístup k DB jen přes asUser(); stav a pohyby jen přes DB funkce; změna schématu = nová
+migrace + `npm run db:types`; ke každé změně test; před dokončením musí projít typecheck, lint, test a test:e2e.

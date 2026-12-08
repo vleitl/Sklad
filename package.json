@@ -6,19 +6,41 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:migrate": "tsx --env-file-if-exists=.env.local scripts/db.ts migrate",
+    "db:seed": "tsx --env-file-if-exists=.env.local scripts/db.ts seed",
+    "db:reset": "tsx --env-file-if-exists=.env.local scripts/db.ts reset",
+    "db:types": "kysely-codegen --dialect postgres --env-file .env.local --default-schema sklad --include-pattern \"sklad.*\" --numeric-parser number --out-file src/db/types.ts",
+    "db:types:verify": "kysely-codegen --dialect postgres --default-schema sklad --include-pattern \"sklad.*\" --numeric-parser number --out-file src/db/types.ts --verify",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
+    "html5-qrcode": "^2.3.9",
+    "idb-keyval": "^6.3.0",
+    "jose": "^6.3.1",
+    "jsbarcode": "^3.12.3",
+    "kysely": "^0.29.9",
     "next": "16.5.1",
+    "pg": "^8.23.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
-    "typescript": "^5"
+    "kysely-codegen": "^0.20.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

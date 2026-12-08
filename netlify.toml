@@ -1,0 +1,7 @@
+# Netlify rozpozná Next.js automaticky. Proměnné prostředí nastavte v administraci Netlify:
+#   DATABASE_URL, DATABASE_CA_CERT, SESSION_SECRET, DATABASE_POOL_MAX=1
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

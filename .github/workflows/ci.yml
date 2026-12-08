@@ -1,0 +1,48 @@
+name: CI
+
+# Při každém pushi a pull requestu: typy, lint, testy databáze, jednotkové a E2E testy.
+# Nasazovat se smí jen to, co tady projde.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/sklad_ci
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sklad_test
+      E2E_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sklad_e2e
+      SESSION_SECRET: ci-testovaci-klic-0123456789abcdef0123456789
+      ALLOW_DB_RESET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Vytvořit databáze
+        run: |
+          for db in sklad_ci sklad_test sklad_e2e; do
+            PGPASSWORD=postgres psql -h localhost -U postgres -c "create database $db"
+          done
+      - name: Migrace a ukázková data
+        run: npm run db:reset
+      - name: Typy z databáze odpovídají schématu
+        run: npm run db:types:verify
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Prohlížeč pro E2E testy
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
