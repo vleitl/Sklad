@@ -19,7 +19,7 @@ export function LoginForm() {
         <input id="login" name="login" autoComplete="username" autoCapitalize="none" defaultValue={state.login} required />
       </div>
       <div>
-        <label htmlFor="secret">PIN (administrátor: heslo)</label>
+        <label htmlFor="secret">PIN</label>
         <input id="secret" name="secret" type="password" autoComplete="current-password" required />
       </div>
       <button type="submit" className="primary big" disabled={pending}>

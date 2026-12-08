@@ -51,7 +51,7 @@ export default async function UsersPage() {
             <RoleSelect id="role" />
           </div>
           <div className="field">
-            <label htmlFor="secret">PIN (4–8 číslic) / heslo admina (10+ znaků)</label>
+            <label htmlFor="secret">PIN (4–8 číslic), admin i heslo (10+ znaků)</label>
             <input id="secret" name="secret" type="password" required autoComplete="new-password" />
           </div>
         </ActionForm>

@@ -241,13 +241,15 @@ describe("přihlášení", () => {
     expect(await login("dvorakova", "3333")).toHaveLength(1);
   });
 
-  it("PIN musí mít 4–8 číslic, heslo admina alespoň 10 znaků", async () => {
+  it("PIN musí mít 4–8 číslic, admin může mít PIN nebo heslo alespoň 10 znaků", async () => {
     await expect(
       asLogin(db, "admin", "select sklad.create_user('test.pin', 'Test', 'skladnik', '12')"),
     ).rejects.toThrow(/SKLAD:neplatny_pin/);
     await expect(
       asLogin(db, "admin", "select sklad.create_user('test.admin', 'Test', 'admin', 'kratke')"),
     ).rejects.toThrow(/SKLAD:neplatny_pin/);
+    await asLogin(db, "admin", "select sklad.create_user('test.admin.pin', 'Test', 'admin', '8112')");
+    expect(await login("test.admin.pin", "8112")).toHaveLength(1);
     await asLogin(db, "admin", "select sklad.create_user('test.ok', 'Test OK', 'skladnik', '123456')");
     expect(await login("test.ok", "123456")).toHaveLength(1);
   });

@@ -4,7 +4,7 @@ const MESSAGES: Record<string, string> = {
   neprihlasen: "Nejste přihlášen.",
   nedostatecna_opravneni: "K této akci nemáte oprávnění.",
   ucet_zablokovan: "Účet je po opakovaném chybném zadání dočasně zablokován. Zkuste to za 15 minut nebo kontaktujte administrátora.",
-  neplatny_pin: "PIN musí mít 4–8 číslic, heslo administrátora alespoň 10 znaků.",
+  neplatny_pin: "PIN musí mít 4–8 číslic (administrátor může místo PINu použít heslo s alespoň 10 znaky).",
   nenalezeno: "Záznam nebyl nalezen.",
   neplatne_mnozstvi: "Zadejte kladné množství.",
   neplatny_dil: "Díl neexistuje nebo je vyřazený.",

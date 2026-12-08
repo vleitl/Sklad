@@ -13,7 +13,7 @@ neproběhne schválení (souhlas zákazníka se zpracovateli Supabase a Netlify,
 | Skladník | `novak` / `1111`, `svoboda` / `2222` | Výdej: skenování kamerou nebo ruční kód → lokace → stroj → množství. Funguje i bez signálu. Storno vlastního výdeje do 15 minut. |
 | Nákup | `dvorakova` / `3333` | Upozornění na díly pod minimem s podkladem pro objednávku, přehledy. |
 | Zákazník | `zakaznik` / `4444` | Jen čtení: přehled spotřeby a nákladů po měsících a strojích, stav skladu, pohyby, export do Excelu. |
-| Administrátor | `admin` / `Demo-admin-2026` | Vše výše + příjem, inventura, díly a ceny, stroje, lokace, uživatelé, tisk štítků, storno. |
+| Administrátor | `admin` / `Demo-admin-2026` (jen lokálně; na nasazené ukázce má admin vlastní PIN) | Vše výše + příjem, inventura, díly a ceny, stroje, lokace, uživatelé, tisk štítků, storno. |
 
 Upozornění na minimální stav jsou v této fázi jen v aplikaci (e-mail až po dohodě s IT).
 
@@ -80,7 +80,7 @@ Podmínky bezplatných tarifů se mění, před nasazením je ověřte.
 4. **Zálohy:** v GitHubu nastavit tajné klíče `SUPABASE_DB_URL` (session pooler, port 5432) a
    `BACKUP_PASSPHRASE`. Workflow `zaloha.yml` každou noc uloží zašifrovanou zálohu (90 dní) a zároveň
    brání uspání databáze. GitHub plánované úlohy vypíná v repozitáři bez aktivity 60 dní.
-5. **Ostrý provoz:** smazat ukázková data, založit skutečné uživatele s novými PINy, změnit heslo admina.
+5. **Ostrý provoz:** smazat ukázková data, založit skutečné uživatele s novými PINy, změnit PIN nebo heslo admina.
 
 ## Struktura
 
