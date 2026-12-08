@@ -40,7 +40,7 @@ jobs:
             | gzip -9 \
             | gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase "$PASS" -o zaloha.sql.gz.gpg
           ls -l zaloha.sql.gz.gpg
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.check.outputs.enabled == 'true'
         with:
           name: zaloha-${{ github.run_id }}
