@@ -28,7 +28,7 @@ export function MonthlyChart({ data }: Props) {
         aria-label="Náklady na spotřebu dílů po měsících"
         style={{ width: "100%", height: "auto", display: "block" }}
       >
-        <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="#d7dbe1" />
+        <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="#ccd8dc" />
         {data.map((d, i) => {
           const h = Math.max(0, (d.cost / max) * plotH);
           const x = PAD.left + i * band + (band - barW) / 2;
@@ -43,13 +43,13 @@ export function MonthlyChart({ data }: Props) {
             <g key={d.month} tabIndex={0} className="chart-col">
               <title>{`${monthShort(d.month)}: ${czk(d.cost)} (${d.issues} výdejů)`}</title>
               <rect x={PAD.left + i * band} y={PAD.top} width={band} height={plotH} fill="transparent" />
-              {path && <path d={path} fill="#257de0" />}
+              {path && <path d={path} fill="#003e52" />}
               {labelled.has(i) && d.cost > 0 && (
-                <text x={x + barW / 2} y={y - 6} textAnchor="middle" fontSize="12" fill="#1c1f24">
+                <text x={x + barW / 2} y={y - 6} textAnchor="middle" fontSize="12" fill="#1a2a30">
                   {czk(d.cost)}
                 </text>
               )}
-              <text x={x + barW / 2} y={H - 8} textAnchor="middle" fontSize="12" fill="#5d6470">
+              <text x={x + barW / 2} y={H - 8} textAnchor="middle" fontSize="12" fill="#4f6770">
                 {monthShort(d.month)}
               </text>
             </g>

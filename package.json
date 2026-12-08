@@ -18,6 +18,7 @@
     "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "html5-qrcode": "^2.3.9",
     "idb-keyval": "^6.3.0",
     "jose": "^6.3.1",

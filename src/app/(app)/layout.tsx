@@ -7,7 +7,11 @@ export default async function AppLayout({ children }: Readonly<{ children: React
   return (
     <>
       <header className="topbar">
-        <span className="brand">Sklad</span>
+        <span className="brand">
+          {/* eslint-disable-next-line @next/next/no-img-element -- statické SVG logo, optimalizace obrázku není potřeba */}
+          <img src="/brand/gerresheimer-logo-white.svg" alt="Gerresheimer" width={190} height={22} />
+          <span>Sklad dílů</span>
+        </span>
         <Nav role={session.role} />
         <span className="user">
           {session.name} · {ROLE_LABELS[session.role]}

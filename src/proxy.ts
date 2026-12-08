@@ -26,5 +26,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|sw\\.js|manifest\\.webmanifest|icons/|favicon\\.ico|offline\\.html).*)"],
+  matcher: ["/((?!_next/|sw\\.js|manifest\\.webmanifest|icons/|brand/|favicon\\.ico|offline\\.html).*)"],
 };

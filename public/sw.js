@@ -3,7 +3,7 @@
  * - stránky: nejdřív ze sítě; bez sítě uložená verze /vydej, jinak offline.html
  * - API se necachuje (výdeje drží offline fronta v IndexedDB)
  * Při změně tohoto souboru zvyšte VERSION. */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `sklad-static-${VERSION}`;
 const PAGE_CACHE = `sklad-pages-${VERSION}`;
 const OFFLINE_PAGES = ["/vydej"];
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/brand/")) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>
